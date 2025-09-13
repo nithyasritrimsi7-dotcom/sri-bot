@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Wellness Monitor</title>
+  <link rel="stylesheet" href="hackathon.css">
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 1rem;
+      background: #f0f4f8;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    .mood-buttons button {
+      font-size: 1.5rem;
+      margin: 0.3rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      border: none;
+      background: #3498db;
+      color: white;
+      transition: background 0.3s ease;
+    }
+    .mood-buttons button:hover {
+      background: #2980b9;
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      margin-top: 1rem;
+      padding: 0.5rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      resize: vertical;
+    }
+    section {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+    }
+    select {
+      margin-left: 0.5rem;
+      padding: 0.3rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .recommendations, .trend-visualization {
+      min-height: 150px;
+      color: #555;
+      font-style: italic;
+    }
+    button#submitMood {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button#submitMood:hover {
+      background: #1e8449;
+    }
+  </style>
+</head>
+<body>
+  
+  <script src="hackathon.js"></script>
+
+  <h1>Student Wellness Monitor</h1>
+
+  <section aria-labelledby="moodCheckInLabel">
+    <h2 id="moodCheckInLabel">Daily Mood Check-In</h2>
+    <div class="mood-buttons" role="radiogroup" aria-label="Mood options">
+      <button type="button" aria-pressed="false" data-mood="happy">😊 Happy</button>
+      <button type="button" aria-pressed="false" data-mood="neutral">😐 Neutral</button>
+      <button type="button" aria-pressed="false" data-mood="sad">😢 Sad</button>
+      <button type="button" aria-pressed="false" data-mood="anxious">😰 Anxious</button>
+      <button type="button" aria-pressed="false" data-mood="angry">😡 Angry</button>
+    </div>
+
+    <label for="journalInput" style="display:block; margin-top: 1rem;">
+      Write about your day (optional):
+    </label>
+    <textarea id="journalInput" placeholder="How are you feeling today?"></textarea>
+
+    <button id="submitMood">Submit</button>
+  </section>
+
+  <section aria-labelledby="recommendationsLabel">
+    <h2 id="recommendationsLabel">Personalized Wellness Recommendations</h2>
+    <div class="recommendations">
+      Your personalized recommendations will appear here after submitting your mood.
+    </div>
+  </section>
+
+  <section aria-labelledby="trendVisualizationLabel">
+    <h2 id="trendVisualizationLabel">Mood Trend Visualization</h2>
+    <div class="trend-visualization">
+      Mood trends and progress charts will appear here.
+    </div>
+  </section>
+
+  <section aria-label="Language selector" style="margin-top: 2rem; text-align: center;">
+    <label for="languageSelect">Select Language:</label>
+    <select id="languageSelect" aria-describedby="languageDesc">
+      <option value="en" selected>English</option>
+      <option value="es">Spanish</option>
+      <option value="fr">French</option>
+      <option value="zh">Chinese</option>
+      <option value="hi">Hindi</option>
+      <!-- Add more languages as needed -->
+    </select>
+    <p id="languageDesc" style="font-size: 0.9rem; color: #666;">
+      The app interface will be translated based on your selection.
+    </p>
+  </section>
+
+  <script>
+    // Simple script to toggle mood button selection
+    const moodButtons = document.querySelectorAll('.mood-buttons button');
+    let selectedMood = null;
+
+    moodButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Deselect all buttons
+        moodButtons.forEach(btn => btn.setAttribute('aria-pressed', 'false'));
+        // Select clicked button
+        button.setAttribute('aria-pressed', 'true');
+        selectedMood = button.dataset.mood;
+      });
+    });
+
+    document.getElementById('submitMood').addEventListener('click', () => {
+      if (!selectedMood) {
+        alert('Please select your mood before submitting.');
+        return;
+      }
+      const journalText = document.getElementById('journalInput').value.trim();
+      
+      // Placeholder for submitting data, sentiment analysis, recommendations, etc.
+      alert(`Mood submitted: ${selectedMood}\nJournal: ${journalText || '(none)'}`);
+
+      // TODO: Replace above alert with actual data handling and update recommendations & trend visualization
+    });
+
+    // TODO: Add code for language translation and responsive UI enhancements
+  </script>
+
+</body>
+</html>
